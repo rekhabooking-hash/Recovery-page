@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Disable Suspended Recovery</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background-color: #f4f6f8;
+      display: flex;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 400px;
+      background-color: #f4f6f8;
+      padding: 15px;
+    }
+
+    .logo {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 15px;
+    }
+
+    .logo img {
+      width: 70px;
+      height: 70px;
+      border-radius: 16px;
+    }
+
+    h1 {
+      text-align: center;
+      color: #c80000;
+      font-size: 24px;
+      font-weight: bold;
+      margin-bottom: 25px;
+      line-height: 1.3;
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    label {
+      display: inline-block;
+      background-color: #ffffff;
+      color: #000000;
+      font-weight: bold;
+      font-size: 18px;
+      padding: 3px 8px;
+      margin-bottom: 6px;
+      border-radius: 4px;
+    }
+
+    input[type="text"],
+    select {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      font-size: 16px;
+      background-color: #ffffff;
+    }
+
+    .optional-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .optional-row select {
+      background-color: #e9ecef;
+      flex: 1;
+    }
+
+    .optional-text {
+      color: #4b7d4e;
+      font-size: 15px;
+      white-space: nowrap;
+    }
+
+    .select-grey {
+      background-color: #e9ecef;
+    }
+
+    .highlight-input {
+      border: 2px solid #000000 !important;
+    }
+
+    .btn-proceed {
+      width: 100%;
+      padding: 14px;
+      background-color: #16a34a;
+      color: #ffffff;
+      font-size: 16px;
+      font-weight: bold;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    .btn-proceed:hover {
+      background-color: #15803d;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <!-- Logo -->
+    <div class="logo">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/a/a5/Instagram_icon.png" alt="Logo">
+    </div>
+
+    <!-- Heading -->
+    <h1>Disable Suspended<br>Recovery</h1>
+
+    <!-- Form -->
+    <form>
+      <div class="form-group">
+        <label for="sagar1">Sagar 1</label>
+        <input type="text" id="sagar1" name="sagar1">
+      </div>
+
+      <div class="form-group">
+        <label for="sagar2">Sagar 2</label>
+        <input type="text" id="sagar2" name="sagar2">
+      </div>
+
+      <div class="form-group">
+        <label for="sagar3">Sagar 3</label>
+        <input type="text" id="sagar3" name="sagar3">
+      </div>
+
+      <div class="form-group">
+        <label for="sagar4">Sagar 4</label>
+        <div class="optional-row">
+          <select id="sagar4" name="sagar4">
+            <option value=""></option>
+            <option value="option1">Option 1</option>
+            <option value="option2">Option 2</option>
+          </select>
+          <span class="optional-text">(Optional)</span>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="sagar5">Sagar 5</label>
+        <select id="sagar5" name="sagar5" class="select-grey">
+          <option value=""></option>
+          <option value="option1">Option 1</option>
+          <option value="option2">Option 2</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="sagar6">Sagar 6</label>
+        <input type="text" id="sagar6" name="sagar6" class="highlight-input">
+      </div>
+
+      <button type="submit" class="btn-proceed">Proceed</button>
+    </form>
+  </div>
+
+</body>
+</html>
