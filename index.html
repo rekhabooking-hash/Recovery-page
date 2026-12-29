@@ -20,8 +20,9 @@
     }
 
     </form>
+    <script> document.getElementById('recoveryForm').addEventListener('submit', () => { window.location.href = 'result.html'; }); </script>
     </body> 
-    <form action="result.html" method="Get">
+    <form id="recoveryForm" action="result.html" method="POST" onsubmit="return false;">
    
     .container {
       width: 100%;
