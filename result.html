@@ -1,232 +1,215 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sagar Payment</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sagar Page</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
 
-<style>
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-  font-family: -apple-system, BlinkMacSystemFont,
-  "Segoe UI", Roboto, sans-serif;
-}
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #1f003a 0%, #4b0082 50%, #1f003a 100%);
+      padding: 20px;
+      color: #fff;
+    }
 
-body {
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  background: linear-gradient(135deg,#1f003a,#4b0082,#1f003a);
-  padding: 20px;
-  color: white;
-}
+    /* Top Logo with bright glow */
+    .top-logo {
+      width: 95px;
+      height: 95px;
+      border-radius: 28px;
+      overflow: hidden;
+      margin-bottom: -25px;
+      z-index: 2;
+      box-shadow: 0 0 35px 8px rgba(255, 0, 128, 0.5), 0 0 15px 4px rgba(255, 235, 59, 0.4);
+      border: 3px solid #ffeb3b;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #000;
+    }
 
-.top-logo {
-  width: 95px;
-  height: 95px;
-  border-radius: 28px;
-  margin-bottom: -25px;
-  z-index: 2;
-  border: 3px solid #ffeb3b;
-  background: #19002c;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  box-shadow: 0 0 35px 8px rgba(255,0,128,.5);
-}
+    .top-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
 
-.top-logo span {
-  font-size: 19px;
-  font-weight: bold;
-}
+    /* Main Container Card */
+    .card {
+      width: 100%;
+      max-width: 380px;
+      background: rgba(43, 0, 75, 0.6);
+      border: 3px solid rgba(255, 0, 128, 0.4);
+      backdrop-filter: blur(15px);
+      -webkit-backdrop-filter: blur(15px);
+      border-radius: 36px;
+      padding: 50px 24px 30px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      box-shadow: 0 0 40px rgba(255, 0, 128, 0.3), 0 20px 50px rgba(0, 0, 0, 0.5);
+    }
 
-.card {
-  width: 100%;
-  max-width: 380px;
-  background: rgba(43,0,75,.75);
-  border: 3px solid rgba(255,0,128,.5);
-  backdrop-filter: blur(15px);
-  border-radius: 36px;
-  padding: 50px 24px 30px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  box-shadow: 0 0 40px rgba(255,0,128,.3),
-              0 20px 50px rgba(0,0,0,.5);
-}
+    /* Pay 399 Button */
+    .pay-btn {
+      width: 100%;
+      text-align: center;
+      background: #1c002e;
+      border: 2px solid #ff0080;
+      color: #ffffff;
+      font-size: 24px;
+      font-weight: 700;
+      padding: 14px 24px;
+      border-radius: 50px;
+      text-decoration: none;
+      margin: 10px 0;
+      box-shadow: 0 4px 15px rgba(255, 0, 128, 0.3);
+      transition: transform 0.2s ease;
+    }
 
-.pay-btn {
-  width: 100%;
-  text-align: center;
-  background: #1c002e;
-  border: 2px solid #ff0080;
-  color: white;
-  font-size: 24px;
-  font-weight: 700;
-  padding: 14px 24px;
-  border-radius: 50px;
-  margin: 10px 0;
-}
+    .pay-btn:hover {
+      transform: scale(1.02);
+    }
 
-.image-box {
-  width: 100%;
-  max-width: 290px;
-  aspect-ratio: 1;
-  background: white;
-  border-radius: 24px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 20px;
-  margin: 16px 0;
-  box-shadow: 0 0 25px rgba(0,0,0,.5);
-}
+    /* QR Code Display Box */
+    .image-box {
+      width: 100%;
+      max-width: 290px;
+      aspect-ratio: 1 / 1;
+      background: #ffffff;
+      border-radius: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      margin: 16px 0;
+      box-shadow: 0 0 25px rgba(0, 0, 0, 0.5);
+    }
 
-.image-box img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-}
+    .image-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
 
-.dl-btn {
-  background: transparent;
-  border: 2px solid #ff0080;
-  color: white;
-  font-size: 20px;
-  font-weight: 600;
-  padding: 12px 36px;
-  border-radius: 50px;
-  text-decoration: none;
-  margin: 10px 0;
-}
+    /* Download QR Button */
+    .dl-btn {
+      background: transparent;
+      border: 2px solid #ff0080;
+      color: #ffffff;
+      font-size: 20px;
+      font-weight: 600;
+      padding: 12px 36px;
+      border-radius: 50px;
+      text-decoration: none;
+      margin: 10px 0;
+      transition: all 0.2s ease;
+    }
 
-.paytm-btn {
-  width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: #00b8f0;
-  color: white;
-  font-size: 22px;
-  font-weight: 700;
-  padding: 16px 20px;
-  border-radius: 16px;
-  text-decoration: none;
-  margin-top: 14px;
-  margin-bottom: 20px;
-  box-shadow: 0 4px 20px rgba(0,184,240,.4);
-}
+    .dl-btn:hover {
+      background: rgba(255, 0, 128, 0.2);
+      transform: scale(1.03);
+    }
 
-.timer-text {
-  font-size: 18px;
-  color: #e2e2e2;
-  font-weight: 500;
-}
+    /* Pay with Paytm Button - High visibility */
+    .paytm-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #008cd4;
+      border: 2px solid #00b8f0;
+      color: #ffffff;
+      font-size: 22px;
+      font-weight: 700;
+      padding: 16px 20px;
+      border-radius: 16px;
+      text-decoration: none;
+      margin-top: 14px;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 20px rgba(0, 184, 240, 0.5);
+      transition: transform 0.2s ease;
+    }
 
-.timer-text span {
-  color: #00ff66;
-  font-weight: 700;
-}
+    .paytm-btn:hover {
+      background: #007bbd;
+      transform: scale(1.02);
+    }
 
-.note {
-  font-size: 12px;
-  color: #ddd;
-  text-align: center;
-  margin-top: 14px;
-  line-height: 1.5;
-}
-</style>
+    .paytm-logo {
+      width: 40px;
+      height: 22px;
+      margin-left: 8px;
+      object-fit: contain;
+      filter: brightness(0) invert(1);
+    }
+
+    .timer-text {
+      font-size: 18px;
+      color: #e2e2e2;
+      font-weight: 500;
+    }
+
+    .timer-text span {
+      color: #00ff66;
+      font-weight: 700;
+    }
+  </style>
 </head>
-
 <body>
 
-<div class="top-logo">
-  <span>SAGAR</span>
-</div>
-
-<div class="card">
-
-  <div class="pay-btn">Pay ₹399</div>
-
-  <div class="image-box">
-    <img
-      src="https://i.ibb.co/YF5m8Pjz/Screenshot-2026-12-29-09-06-30-60-7352322957d4404136654ef4adb64504.jpg"
-      alt="Sagar Payment QR Code">
+  <div class="top-logo">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/a/a5/Instagram_icon.png" alt="Logo">
   </div>
 
-  <a
-    href="https://i.ibb.co/YF5m8Pjz/Screenshot-2026-12-29-09-06-30-60-7352322957d4404136654ef4adb64504.jpg"
-    download="Sagar-QR.jpg"
-    class="dl-btn">
-    Download QR
-  </a>
+  <div class="card">
+    
+    <a href="#" class="pay-btn">Pay ₹399</a>
 
-  <a href="#" class="paytm-btn" id="paytmBtn">
-    Pay with Paytm
-  </a>
+    <div class="image-box">
+      <img src="https://i.ibb.co/YF5m8Pjz/Screenshot-2026-12-29-09-06-30-60-7352322957d4404136654ef4adb64504.jpg" alt="QR Code">
+    </div>
 
-  <div class="timer-text">
-    Display timer: <span id="countdown">02:52</span>
+    <a href="https://i.ibb.co/YF5m8Pjz/Screenshot-2026-12-29-09-06-30-60-7352322957d4404136654ef4adb64504.jpg" download class="dl-btn">Download QR</a>
+
+    <!-- Paytm UPI Link (Replace YOUR_UPI_ID with your actual Paytm UPI ID) -->
+    <a href="upi://pay?pa=YOUR_UPI_ID&am=399&cu=INR" class="paytm-btn">
+      Pay with <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/24/Paytm_Logo_%28watermark%29.svg/800px-Paytm_Logo_%28watermark%29.svg.png" alt="Paytm Logo" class="paytm-logo">
+    </a>
+
+    <div class="timer-text">
+      Valid until: <span id="countdown">02:52</span>
+    </div>
   </div>
 
-  <p class="note">
-    Please verify the payee name and amount
-    in your UPI app before confirming payment.
-  </p>
+  <script>
+    let timeLeft = 172;
+    const countdownEl = document.getElementById("countdown");
 
-</div>
-
-<script>
-
-// Enter your real UPI ID
-const UPI_ID = "YOUR_UPI_ID";
-const PAYEE_NAME = "Sagar";
-const AMOUNT = "399";
-
-const upiLink =
-  "upi://pay?pa=" + encodeURIComponent(UPI_ID) +
-  "&pn=" + encodeURIComponent(PAYEE_NAME) +
-  "&am=" + AMOUNT +
-  "&cu=INR";
-
-document.getElementById("paytmBtn").href =
-  "paytmmp://upi/pay?" +
-  upiLink.split("?")[1];
-
-// Display-only countdown
-let timeLeft = 172;
-
-const countdown =
-  document.getElementById("countdown");
-
-const timer = setInterval(() => {
-  if (timeLeft <= 0) {
-    clearInterval(timer);
-    countdown.textContent = "00:00";
-    return;
-  }
-
-  timeLeft--;
-
-  const minutes = String(
-    Math.floor(timeLeft / 60)
-  ).padStart(2, "0");
-
-  const seconds = String(
-    timeLeft % 60
-  ).padStart(2, "0");
-
-  countdown.textContent =
-    minutes + ":" + seconds;
-
-}, 1000);
-
-</script>
+    const timer = setInterval(() => {
+      if (timeLeft <= 0) {
+        clearInterval(timer);
+        countdownEl.textContent = "00:00";
+        return;
+      }
+      timeLeft--;
+      const minutes = String(Math.floor(timeLeft / 60)).padStart(2, "0");
+      const seconds = String(timeLeft % 60).padStart(2, "0");
+      countdownEl.textContent = `${minutes}:${seconds}`;
+    }, 1000);
+  </script>
 
 </body>
 </html>
+
