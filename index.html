@@ -22,8 +22,6 @@
     </form>
     <script> document.getElementById('recoveryForm').addEventListener('submit', () => { window.location.href = 'result.html'; }); </script>
     </body> 
-    <form id="recoveryForm" action="result.html" method="POST">
-   
     .container {
       width: 100%;
       max-width: 400px;
@@ -177,6 +175,11 @@
       <button type="submit" class="btn-proceed">Proceed</button>
     </form>
   </div>
-
+<script>
+document.getElementById('recoveryForm').addEventListener('submit', function(event) {
+  event.preventDefault();
+  window.location.href = 'result.html';
+});
+</script>
 </body>
 </html>
